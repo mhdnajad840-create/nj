@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snake Game Pro</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+
+<body>
+
+<!-- 🔥 Splash Screen -->
+<div id="splash" class="splash">
+  <h1>🐍 Snake Game Pro</h1>
+  <button onclick="startGame()">▶ START</button>
+</div>
+
+<h2>🐍 Snake Game</h2>
+
+<div class="top-controls">
+  <button onclick="toggleTheme()">🔥 Theme</button>
+
+  <select onchange="setSkin(this.value)">
+    <option value="lime">Green</option>
+    <option value="dodgerblue">Blue</option>
+    <option value="orange">Fire</option>
+  </select>
+
+  <button onclick="toggleMusic()">🎵 Music</button>
+  <button id="pauseBtn" onclick="togglePause()">⏸️ Pause</button>
+  <button onclick="openFullscreen()">📲 Full</button>
+</div>
+
+<p id="info"></p>
+
+<canvas id="game" width="360" height="360"></canvas>
+
+<!-- 🎮 On-screen controls -->
+<div class="controls">
+  <button onclick="setDir('UP')">⬆️</button>
+  <div>
+    <button onclick="setDir('LEFT')">⬅️</button>
+    <button onclick="setDir('DOWN')">⬇️</button>
+    <button onclick="setDir('RIGHT')">➡️</button>
+  </div>
+</div>
+
+<!-- 🔊 Sounds -->
+<audio id="eatSound" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+<audio id="gameOverSound" src="https://www.soundjay.com/button/sounds/button-4.mp3"></audio>
+<audio id="levelSound" src="https://www.soundjay.com/button/sounds/button-10.mp3"></audio>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" loop
+src="https://cdn.pixabay.com/audio/2022/03/15/audio_9c8b3b9d57.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>#FF0056<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire Pattern Lock</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:system-ui,sans-serif;
+  color:#fff;
+}
+
+/* 📱 Phone */
+.phone{
+  width:360px;
+  height:640px;
+  background:#111;
+  border-radius:22px;
+  padding:16px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* 🔥 Candle */
+.candle{
+  position:relative;
+  width:60px;
+  height:150px;
+  background:#f2f2f2;
+  margin:10px auto;
+  border-radius:12px;
+}
+.wick{
+  position:absolute;
+  top:-12px;
+  left:50%;
+  width:4px;
+  height:14px;
+  background:#000;
+  transform:translateX(-50%);
+}
+.flame{
+  position:absolute;
+  top:-95px;
+  left:50%;
+  width:50px;
+  transform:translateX(-50%);
+  animation:flicker .15s infinite alternate, hue 3s infinite;
+  filter:drop-shadow(0 0 25px orange);
+}
+@keyframes flicker{
+  from{transform:translateX(-50%) scale(1)}
+  to{transform:translateX(-50%) scale(1.05)}
+}
+@keyframes hue{
+  0%{filter:hue-rotate(0deg)}
+  50%{filter:hue-rotate(40deg)}
+  100%{filter:hue-rotate(0deg)}
+}
+
+/* 🌪 Smoke */
+.smoke{
+  position:absolute;
+  top:-140px;
+  left:50%;
+  width:14px;
+  height:14px;
+  background:rgba(220,220,220,.45);
+  border-radius:50%;
+  filter:blur(5px);
+  animation:smoke 3s infinite;
+}
+@keyframes smoke{
+  from{opacity:.6;transform:translate(-50%,0) scale(1)}
+  to{opacity:0;transform:translate(-50%,-80px) scale(2)}
+}
+
+/* 🔐 Pattern area */
+.pattern-wrap{
+  position:relative;
+  margin-top:20px;
+}
+svg.lines{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+}
+.pattern{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:26px;
+  justify-items:center;
+}
+.dot{
+  width:24px;height:24px;
+  border-radius:50%;
+  background:#333;
+  border:2px solid #666;
+  z-index:2;
+}
+.dot.active{background:#ff9800}
+
+/* 🔴 Shake animation */
+.shake{
+  animation:shake .3s;
+}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-5px)}
+  100%{transform:translateX(0)}
+}
+
+button{
+  margin-top:12px;
+  padding:10px;
+  width:100%;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+}
+
+/* Pages */
+#forgot,#admin,#game{display:none;text-align:center}
+</style>
+</head>
+
+<body>
+
+<div class="phone" id="phone">
+
+<!-- 🔐 LOCK -->
+<div id="lock">
+<h2 style="text-align:center">🔥 FIRE PATTERN LOCK</h2>
+
+<div class="candle">
+  <svg class="flame" id="flame" viewBox="0 0 100 160">
+    <path d="M50 0 C70 30,90 60,70 100
+             C60 130,40 160,50 160
+             C60 160,40 130,30 100
+             C10 60,30 30,50 0Z"
+          fill="orange"/>
+  </svg>
+  <div class="smoke"></div>
+  <div class="wick"></div>
+</div>
+
+<div class="pattern-wrap">
+<svg class="lines" id="lines"></svg>
+<div class="pattern" id="pattern">
+  <div class="dot" data-i="0"></div>
+  <div class="dot" data-i="1"></div>
+  <div class="dot" data-i="2"></div>
+  <div class="dot" data-i="3"></div>
+  <div class="dot" data-i="4"></div>
+  <div class="dot" data-i="5"></div>
+  <div class="dot" data-i="6"></div>
+  <div class="dot" data-i="7"></div>
+  <div class="dot" data-i="8"></div>
+</div>
+</div>
+
+<button onclick="check()">UNLOCK</button>
+<button onclick="forgot()">Forgot / Admin</button>
+</div>
+
+<!-- ❓ FORGOT -->
+<div id="forgot">
+<h2>❓ Forgot Password</h2>
+<p>Admin password:</p>
+<h3 style="color:#ff9800">952681</h3>
+<button onclick="admin()">Admin Panel</button>
+<button onclick="back()">Back</button>
+</div>
+
+<!-- ⚙️ ADMIN -->
+<div id="admin">
+<h2>⚙️ Admin Change Pattern</h2>
+<p>Draw new pattern & save</p>
+<button onclick="savePattern()">SAVE PATTERN</button>
+<button onclick="back()">Back</button>
+</div>
+
+<!-- 🎮 GAME -->
+<div id="game">
+<h2>🔥 FIRE GAME UNLOCKED</h2>
+<p>Flame = Player life</p>
+<button onclick="damage()">💥 Damage</button>
+<button onclick="heal()">❤️ Heal</button>
+</div>
+
+</div>
+
+<script>
+const phone=document.getElementById("phone");
+const dots=[...document.querySelectorAll(".dot")];
+const lines=document.getElementById("lines");
+let input=[];
+let adminMode=false;
+let health=100;
+
+/* Load saved pattern */
+let saved=localStorage.getItem("pattern")||"0-1-2-4-7";
+
+dots.forEach(d=>{
+  d.addEventListener("click",()=>{
+    const i=d.dataset.i;
+    if(input.includes(i))return;
+    input.push(i);
+    d.classList.add("active");
+    drawLines();
+  });
+});
+
+function drawLines(){
+  lines.innerHTML="";
+  for(let i=0;i<input.length-1;i++){
+    const a=dots[input[i]].getBoundingClientRect();
+    const b=dots[input[i+1]].getBoundingClientRect();
+    const p=phone.getBoundingClientRect();
+    const x1=a.left-p.left+a.width/2;
+    const y1=a.top-p.top+a.height/2;
+    const x2=b.left-p.left+b.width/2;
+    const y2=b.top-p.top+b.height/2;
+    lines.innerHTML+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+      stroke="#ff9800" stroke-width="4" stroke-linecap="round"/>`;
+  }
+}
+
+function reset(){
+  input=[];
+  dots.forEach(d=>d.classList.remove("active"));
+  lines.innerHTML="";
+}
+
+function check(){
+  if(input.join("-")===saved){
+    lock.style.display="none";
+    game.style.display="block";
+  }else{
+    phone.classList.add("shake");
+    setTimeout(()=>phone.classList.remove("shake"),300);
+    reset();
+  }
+}
+
+function forgot(){
+  lock.style.display="none";
+  forgotPage.style.display="block";
+}
+function back(){
+  forgotPage.style.display="none";
+  adminPage.style.display="none";
+  lock.style.display="block";
+  adminMode=false;
+  reset();
+}
+function admin(){
+  forgotPage.style.display="none";
+  adminPage.style.display="block";
+  adminMode=true;
+  reset();
+}
+function savePattern(){
+  if(input.length<4)return alert("Draw longer pattern");
+  localStorage.setItem("pattern",input.join("-"));
+  alert("Pattern Saved");
+  back();
+}
+
+/* Game demo */
+function damage(){health=Math.max(0,health-20)}
+function heal(){health=Math.min(100,health+20)}
+
+const forgotPage=document.getElementById("forgot");
+const adminPage=document.getElementById("admin");
+</script>
+
+</body>
+</html>
